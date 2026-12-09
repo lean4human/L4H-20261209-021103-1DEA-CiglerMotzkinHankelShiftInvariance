@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-021103-1DEA-CiglerMotzkinHankelShiftInvariance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M_{\\ell,k}(a,b)$ be the sum of the weights of all Motzkin paths from $(0,0)$ to $(\\ell,k)$ that stay at nonnegative heights. Each unit up-step and down-step has weight $1$. Each horizontal step has weight $b$ at height $0$ and weight $a$ at every positive height. A path has the product of its step weights.\n\nFor $k>0$ and $n\\ge 0$, define the unshifted Hankel determinant\n$$d_0^{(k)}(n,a,b)=\\det\\bigl(M_{i+j,k}(a,b)\\bigr)_{0\\le i,j<n}.$$\nIs the identity\n$$d_0^{(k)}(n,t+s,s)=d_0^{(k)}(n,t,0)$$\nvalid for every such $k,n$ and all weight parameters $t,s$?",
+          "title": "Cigler’s Conjecture 2.2 for Unshifted Motzkin Hankel Determinants",
+          "value": "The identity establishes that the unshifted Hankel determinants in each positive-height Motzkin column depend on the difference between the upper and boundary horizontal weights. One can therefore normalize the boundary weight to zero."
+        },
+        "zh": {
+          "statement": "令 $M_{\\ell,k}(a,b)$ 为从 $(0,0)$ 到 $(\\ell,k)$ 且始终处于非负高度的所有莫茨金路径的权重之和。每一步单位上升或下降的权重都是 $1$。水平步在高度 $0$ 的权重为 $b$，在正高度的权重为 $a$。路径权重是各步权重之积。\n\n对 $k>0$ 和 $n\\ge 0$，定义未移位的 Hankel 行列式\n$$d_0^{(k)}(n,a,b)=\\det\\bigl(M_{i+j,k}(a,b)\\bigr)_{0\\le i,j<n}.$$\n对所有这样的 $k,n$ 和任意权参数 $t,s$，恒等式\n$$d_0^{(k)}(n,t+s,s)=d_0^{(k)}(n,t,0)$$\n是否成立？",
+          "title": "Cigler 猜想 2.2：未移位莫茨金 Hankel 行列式的平移不变性",
+          "value": "该恒等式确定了每个正高度莫茨金列的未移位 Hankel 行列式只依赖于上方水平步权重与边界水平步权重之差，因此可以把边界权重归零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "§2, Conjecture 2.2, equation (2.4), printed and PDF p. 9. Path and determinant conventions in §1, pp. 1–2, around (1.1) and (1.4).",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler stated the identity in Conjecture 2.2, equation (2.4). Christian Krattenthaler’s Theorem 1 in arXiv:2101.04225v5 (2021) gives an earlier determinant formula that implies the identity. Express the column weights as moments modified by the monic orthogonal polynomial of degree k. A common translation of the horizontal weights translates this polynomial and its roots, preserving both the evaluations and the root differences in the formula.",
+        "revision": "5ca8a420a956dc1cb5b052a0450c673c416c636c",
+        "sha256": "d5aa526f4fd8bca930705713e2591ee1f9542d1d37a99d29a4a00d8561a311fd"
+      },
+      "state": "preparing",
+      "target_digest": "28d203e1c78fa12f4347f2ef9e8a3b2b2cc72bba21b95409cea81f89b66cecac"
+    }
+  }
 }
