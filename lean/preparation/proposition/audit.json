@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-length vector has value 1 at zero and 0 elsewhere. The explicit height-zero test avoids natural subtraction creating a nonexistent predecessor.",
+      "clause": "paths-and-weights",
+      "conclusion": "The recursively defined value equals the polynomial weight of all the paths with the given length and endpoint.",
+      "definitions": "Decompose paths by the last step. The first term counts arrivals by an up step of weight 1, the second horizontal arrivals at the indicated height, and the third down steps of weight 1. Addition and multiplication implement summation and products of weights.",
+      "dependencies": "Cigler v4 §1 p. 1 equation (1.1), §2 p. 9 opening paragraph.",
+      "hypotheses": "Paths start at height zero and stay nonnegative. At height zero the up-step predecessor is suppressed. Horizontal weights are boundary at zero and upper at positive heights.",
+      "nonvacuity": "For length 1 and height 1 the unique path is U, of weight 1. At length 2 and height 1, the paths UH and HU have total upper + boundary.",
+      "quantifiers": "The recursion defines every natural length and height for arbitrary upper and boundary weights.",
+      "scope_and_credit": "Johann Cigler defines the boundary-weighted Motzkin paths on p. 9, using the path conventions from p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 gives the empty matrix with determinant 1, matching the convention on p. 2.",
+      "clause": "unshifted-hankel",
+      "conclusion": "The defined matrix has the entries of the source determinant d_0^(k)(n,a,b).",
+      "definitions": "The (i,j) entry uses length i.val + j.val, with the same endpoint k for every entry. Matrix.det is the determinant over the weight polynomial ring.",
+      "dependencies": "Cigler v4 §1 equation (1.4), p. 2 and §2 equation (2.4), p. 9. Mathlib Matrix.of and Matrix.det.",
+      "hypotheses": "The shift m is fixed to zero in equation (2.4).",
+      "nonvacuity": "For k=1,n=2 the matrix has entries 0,1,1,a+b and determinant -1.",
+      "quantifiers": "For each positive endpoint k and natural matrix size n, the two index types are Fin n.",
+      "scope_and_credit": "Equation (2.4) fixes m=0. Conjectures 1.2, 1.3, 1.4 and 2.1 concern other determinant assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=0, s=0, n=0 and all positive k are included. Cigler explicitly gives the height-zero determinant as 1 before Conjecture 2.1.",
+      "clause": "formal-parameters-and-domain",
+      "conclusion": "The asserted polynomial identity gives the equation under all specializations, including complex weights.",
+      "definitions": "MvPolynomial (Fin 2) ℤ is the polynomial ring in exactly two independent indeterminates with integer coefficients. Every substitution into a commutative ring respects these polynomial identities.",
+      "dependencies": "Cigler v4 §2 Conjecture 2.2 and the polynomial conventions of §1. Mathlib MvPolynomial.",
+      "hypotheses": "No restriction on t or s occurs. The endpoint is positive and n may be zero.",
+      "nonvacuity": "t and s can be chosen independently, and k=1,n=2 gives a nonzero determinant.",
+      "quantifiers": "The two independent indeterminates X 0 and X 1 range formally over Z[t,s]. All k,n are natural numbers with 0<k.",
+      "scope_and_credit": "The source first asks for all s with k,m positive, then specializes m to zero in equation (2.4). The positive-height condition is retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes n=0. The checked proof in fact works at k=0 too, in agreement with the preceding source observation.",
+      "clause": "shift-invariance",
+      "conclusion": "The determinant equality is the affirmative statement of equation (2.4).",
+      "definitions": "The left pair (upper,boundary) is (t+s,s) and the right pair is (t,0).",
+      "dependencies": "Cigler v4 p. 9 (2.4). Krattenthaler v5 Theorem 1 (1.1)–(1.4) gives a written antecedent by translating the orthogonal polynomial and its roots. The local Lean proof uses a unitriangular polynomial change of basis.",
+      "hypotheses": "Both determinants have the same size n and endpoint k, and both have shift m=0.",
+      "nonvacuity": "With k=1,n=2 the two determinants are both -1 despite their bottom-right entries t+2s and t.",
+      "quantifiers": "For every natural k,n with 0<k, equality holds between the two determinants with the indicated formal weights.",
+      "scope_and_credit": "Johann Cigler posed (2.4) in Conjecture 2.2. The independent positive-m common recurrence is a separate publication, L4H-20261209-021026-1407-CiglerMotzkinHankelSharedRecurrence. Christian Krattenthaler is credited for the earlier applicable determinant identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2cac77370a2ca959f866aaceb63ef8c6ab8b5f6460e3ace60847bd3d0c17f177",
+  "repository": "lean4human/L4H-20261209-021103-1DEA-CiglerMotzkinHankelShiftInvariance",
+  "reviewer_operation": "site-review-VQLoPDtb4MxMo5TKNUuMgN8MF7Px9ia-fsMhUy9NAvY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and preparation manuscript reproduce the publication request. Both frozen Lean copies have the exact target digest. Reading equations (1.1), (1.4) and (2.4) with the opening paragraph of §2 identifies the path weights, determinant indices, both substituted weight pairs, positive k range and all n≥0. The coefficient ring Z[t,s] preserves the stated unrestricted weights. The earlier written theorem applies because the monic orthogonal polynomials satisfy the path-operator recurrence with off-diagonal weights 1. Their common translation preserves root differences and polynomial evaluations, so the determinant formula descends to Z[t,s]. The local Lean proof independently verifies the entire frozen proposition by unitriangular congruence. The current public/admin snapshots and assigned related identities have distinct mathematical scopes. The fixed TrureTuring endpoints solve different conjectures, and the proof uses only the fixed Mathlib environment.",
+  "source_digest": "d5aa526f4fd8bca930705713e2591ee1f9542d1d37a99d29a4a00d8561a311fd",
+  "target_id": "proposition"
+}

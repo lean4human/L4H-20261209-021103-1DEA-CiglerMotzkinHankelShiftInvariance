@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M_{\\ell,k}(a,b)$ be the sum of the weights of all Motzkin paths from $(0,0)$ to $(\\ell,k)$ that stay at nonnegative heights. Each unit up-step and down-step has weight $1$. Each horizontal step has weight $b$ at height $0$ and weight $a$ at every positive height. A path has the product of its step weights.",
+      "id": "paths-and-weights",
+      "lean_fragment": "noncomputable def ciglerShiftMotzkin (upper boundary : CiglerShiftWeights) :\n    ℕ → ℕ → CiglerShiftWeights\n  | 0, height => if height = 0 then 1 else 0\n  | length + 1, height =>\n    (if height = 0 then 0 else ciglerShiftMotzkin upper boundary length (height - 1)) +\n      (if height = 0 then boundary else upper) * ciglerShiftMotzkin upper boundary length height +\n      ciglerShiftMotzkin upper boundary length (height + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k>0$ and $n\\ge 0$, define the unshifted Hankel determinant\n$$d_0^{(k)}(n,a,b)=\\det\\bigl(M_{i+j,k}(a,b)\\bigr)_{0\\le i,j<n}.$$",
+      "id": "unshifted-hankel",
+      "lean_fragment": "noncomputable def ciglerShiftHankel (upper boundary : CiglerShiftWeights) (height size : ℕ) :\n    Matrix (Fin size) (Fin size) CiglerShiftWeights :=\n  Matrix.of fun i j => ciglerShiftMotzkin upper boundary (i.val + j.val) height",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The length $\\ell$, height $k$ and size $n$ are integers with $\\ell\\ge 0$, $k>0$ and $n\\ge 0$. The path weights satisfy $M_{0,0}=1$, $M_{0,k}=0$ for $k>0$, and $M_{\\ell,h}=0$ for $h<0$. The empty determinant is $1$. The identity is in $\\mathbb Z[t,s]$ for independent formal parameters $t,s$, so it applies under any specialization of these weights.",
+      "id": "formal-parameters-and-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  let t : CiglerShiftWeights := MvPolynomial.X 0\n  let s : CiglerShiftWeights := MvPolynomial.X 1\n  ∀ k n : ℕ, 0 < k →\n    (ciglerShiftHankel (t + s) s k n).det = (ciglerShiftHankel t 0 k n).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the identity\n$$d_0^{(k)}(n,t+s,s)=d_0^{(k)}(n,t,0)$$\nvalid for every such $k,n$ and all weight parameters $t,s$?",
+      "id": "shift-invariance",
+      "lean_fragment": "  ∀ k n : ℕ, 0 < k →\n    (ciglerShiftHankel (t + s) s k n).det = (ciglerShiftHankel t 0 k n).det",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ca8a420a956dc1cb5b052a0450c673c416c636c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states equation (2.4) as an identity in the integral polynomial ring on two independent weights, for every positive endpoint and every natural matrix size.",
+      "credit": "Johann Cigler, arXiv:2204.09910v4 (22 June 2022), §2, Conjecture 2.2, equation (2.4), p. 9. Christian Krattenthaler’s Theorem 1 in arXiv:2101.04225v5 (10 September 2021) supplies a determinant identity from which (2.4) follows by translating the orthogonal polynomials and their roots.",
+      "motivation": "Cigler studies Hankel determinants of weighted Motzkin columns and asks whether simultaneously translating both horizontal weights preserves every unshifted determinant. This would allow normalization of the boundary weight to zero.",
+      "statement": "Let $M_{\\ell,k}(a,b)$ be the sum of the weights of all Motzkin paths from $(0,0)$ to $(\\ell,k)$ that stay at nonnegative heights. Each unit up-step and down-step has weight $1$. Each horizontal step has weight $b$ at height $0$ and weight $a$ at every positive height. A path has the product of its step weights.\n\nFor $k>0$ and $n\\ge 0$, define the unshifted Hankel determinant\n$$d_0^{(k)}(n,a,b)=\\det\\bigl(M_{i+j,k}(a,b)\\bigr)_{0\\le i,j<n}.$$\nIs the identity\n$$d_0^{(k)}(n,t+s,s)=d_0^{(k)}(n,t,0)$$\nvalid for every such $k,n$ and all weight parameters $t,s$?",
+      "title": "Cigler’s Conjecture 2.2 for Unshifted Motzkin Hankel Determinants"
+    },
+    "zh": {
+      "contribution": "冻结目标将式 (2.4) 表述为两个独立权参数上的整系数多项式恒等式，覆盖所有正终点高度和非负行列式阶数。",
+      "credit": "Johann Cigler，arXiv:2204.09910v4（2022 年 6 月 22 日），第 2 节第 9 页，猜想 2.2，式 (2.4)。Christian Krattenthaler 在 arXiv:2101.04225v5（2021 年 9 月 10 日）定理 1 中给出的行列式公式，通过平移正交多项式及其根可以推出该恒等式。",
+      "motivation": "Cigler 研究加权莫茨金路径各列的 Hankel 行列式，询问两个水平步权重同时平移时，未移位行列式是否保持不变。若成立，即可将边界权重归零。",
+      "statement": "令 $M_{\\ell,k}(a,b)$ 为从 $(0,0)$ 到 $(\\ell,k)$ 且始终处于非负高度的所有莫茨金路径的权重之和。每一步单位上升或下降的权重都是 $1$。水平步在高度 $0$ 的权重为 $b$，在正高度的权重为 $a$。路径权重是各步权重之积。\n\n对 $k>0$ 和 $n\\ge 0$，定义未移位的 Hankel 行列式\n$$d_0^{(k)}(n,a,b)=\\det\\bigl(M_{i+j,k}(a,b)\\bigr)_{0\\le i,j<n}.$$\n对所有这样的 $k,n$ 和任意权参数 $t,s$，恒等式\n$$d_0^{(k)}(n,t+s,s)=d_0^{(k)}(n,t,0)$$\n是否成立？",
+      "title": "Cigler 猜想 2.2：未移位莫茨金 Hankel 行列式的平移不变性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-021103-1DEA-CiglerMotzkinHankelShiftInvariance",
+  "review_scope": {
+    "boundary_cases": "Empty paths and empty determinants are included. Positive k is explicit. No excluded values of t or s.",
+    "correspondence": {
+      "conclusion": "d_0^(k)(n,t+s,s) = d_0^(k)(n,t,0).",
+      "correspondence": "Natural indices implement the nonnegative lengths, heights and matrix sizes. The polynomial ring preserves the full formal parameter dependence. The height-zero guard implements nonnegativity.",
+      "definitions": "Last-step recursion for weighted nonnegative Motzkin paths and the unshifted Hankel matrix of a fixed terminal-height column.",
+      "hypotheses": "Positive endpoint k, nonnegative size n, two unrestricted weights t,s, horizontal boundary weight s and upper weight t+s on the left.",
+      "reviewer": "site-review-VQLoPDtb4MxMo5TKNUuMgN8MF7Px9ia-fsMhUy9NAvY",
+      "scope": "The m=0 equality in the second sentence of Conjecture 2.2. The positive-m recurrence and other conjectures have different scopes.",
+      "source_statement": "Cigler v4 §2 Conjecture 2.2, equation (2.4), p. 9, with §1 equations (1.1), (1.4), pp. 1–2."
+    },
+    "dependencies": "Cigler §1–2, Krattenthaler v5 Theorem 1, Mathlib weighted polynomial, linear-map and determinant definitions.",
+    "domains": "Natural lengths/heights/sizes and the integral polynomial ring in t,s with arbitrary specializations into commutative rings.",
+    "nonvacuity": "The k=1,n=2 determinant is -1 on both sides, with weight pairs independently variable.",
+    "preparer": "site-publication-5ca8a420a956dc1cb5b052a0450c673c416c636c",
+    "reviewer": "site-review-VQLoPDtb4MxMo5TKNUuMgN8MF7Px9ia-fsMhUy9NAvY",
+    "source_sha256": "d5aa526f4fd8bca930705713e2591ee1f9542d1d37a99d29a4a00d8561a311fd",
+    "target_digest": "28d203e1c78fa12f4347f2ef9e8a3b2b2cc72bba21b95409cea81f89b66cecac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "§2, Conjecture 2.2, equation (2.4), printed and PDF p. 9. Path and determinant conventions in §1, pp. 1–2, around (1.1) and (1.4).",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler stated the identity in Conjecture 2.2, equation (2.4). Christian Krattenthaler’s Theorem 1 in arXiv:2101.04225v5 (2021) gives an earlier determinant formula that implies the identity. Express the column weights as moments modified by the monic orthogonal polynomial of degree k. A common translation of the horizontal weights translates this polynomial and its roots, preserving both the evaluations and the root differences in the formula.",
+    "revision": "5ca8a420a956dc1cb5b052a0450c673c416c636c",
+    "sha256": "d5aa526f4fd8bca930705713e2591ee1f9542d1d37a99d29a4a00d8561a311fd"
+  },
+  "source_digest": "d5aa526f4fd8bca930705713e2591ee1f9542d1d37a99d29a4a00d8561a311fd",
+  "sources": {
+    "README.md": {
+      "sha256": "d5aa526f4fd8bca930705713e2591ee1f9542d1d37a99d29a4a00d8561a311fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- The two unrestricted weight parameters of Cigler's equation (2.4). -/\nabbrev CiglerShiftWeights := MvPolynomial (Fin 2) ℤ\n\n/-- The weight sum of nonnegative Motzkin paths from height zero to height `height`.\nThe horizontal weights are `boundary` at height zero and `upper` above it. -/\nnoncomputable def ciglerShiftMotzkin (upper boundary : CiglerShiftWeights) :\n    ℕ → ℕ → CiglerShiftWeights\n  | 0, height => if height = 0 then 1 else 0\n  | length + 1, height =>\n    (if height = 0 then 0 else ciglerShiftMotzkin upper boundary length (height - 1)) +\n      (if height = 0 then boundary else upper) * ciglerShiftMotzkin upper boundary length height +\n      ciglerShiftMotzkin upper boundary length (height + 1)\n\n/-- The unshifted Hankel matrix of the `height`-th Motzkin column. -/\nnoncomputable def ciglerShiftHankel (upper boundary : CiglerShiftWeights) (height size : ℕ) :\n    Matrix (Fin size) (Fin size) CiglerShiftWeights :=\n  Matrix.of fun i j => ciglerShiftMotzkin upper boundary (i.val + j.val) height\n\n/-- Johann Cigler, arXiv:2204.09910v4, §2, Conjecture 2.2, equation (2.4). -/\ndef wishpool_target_prop : Prop :=\n  let t : CiglerShiftWeights := MvPolynomial.X 0\n  let s : CiglerShiftWeights := MvPolynomial.X 1\n  ∀ k n : ℕ, 0 < k →\n    (ciglerShiftHankel (t + s) s k n).det = (ciglerShiftHankel t 0 k n).det\n",
+    "state": "preparing",
+    "target_digest": "28d203e1c78fa12f4347f2ef9e8a3b2b2cc72bba21b95409cea81f89b66cecac"
+  },
+  "target_id": "proposition"
+}
