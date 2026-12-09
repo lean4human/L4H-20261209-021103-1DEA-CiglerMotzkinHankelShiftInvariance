@@ -24,6 +24,30 @@
           "value": "该恒等式确定了每个正高度莫茨金列的未移位 Hankel 行列式只依赖于上方水平步权重与边界水平步权重之差，因此可以把边界权重归零。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty paths and empty determinants are included. Positive k is explicit. No excluded values of t or s.",
+        "correspondence": {
+          "conclusion": "d_0^(k)(n,t+s,s) = d_0^(k)(n,t,0).",
+          "correspondence": "Natural indices implement the nonnegative lengths, heights and matrix sizes. The polynomial ring preserves the full formal parameter dependence. The height-zero guard implements nonnegativity.",
+          "definitions": "Last-step recursion for weighted nonnegative Motzkin paths and the unshifted Hankel matrix of a fixed terminal-height column.",
+          "hypotheses": "Positive endpoint k, nonnegative size n, two unrestricted weights t,s, horizontal boundary weight s and upper weight t+s on the left.",
+          "reviewer": "site-review-VQLoPDtb4MxMo5TKNUuMgN8MF7Px9ia-fsMhUy9NAvY",
+          "scope": "The m=0 equality in the second sentence of Conjecture 2.2. The positive-m recurrence and other conjectures have different scopes.",
+          "source_statement": "Cigler v4 §2 Conjecture 2.2, equation (2.4), p. 9, with §1 equations (1.1), (1.4), pp. 1–2."
+        },
+        "dependencies": "Cigler §1–2, Krattenthaler v5 Theorem 1, Mathlib weighted polynomial, linear-map and determinant definitions.",
+        "domains": "Natural lengths/heights/sizes and the integral polynomial ring in t,s with arbitrary specializations into commutative rings.",
+        "evidence": {
+          "audit_sha256": "7373a91dd24190dd4bdafbb7655f5296f7ea93de7be0498e72063ca00c12fd9d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2cac77370a2ca959f866aaceb63ef8c6ab8b5f6460e3ace60847bd3d0c17f177"
+        },
+        "nonvacuity": "The k=1,n=2 determinant is -1 on both sides, with weight pairs independently variable.",
+        "preparer": "site-publication-5ca8a420a956dc1cb5b052a0450c673c416c636c",
+        "reviewer": "site-review-VQLoPDtb4MxMo5TKNUuMgN8MF7Px9ia-fsMhUy9NAvY",
+        "source_sha256": "d5aa526f4fd8bca930705713e2591ee1f9542d1d37a99d29a4a00d8561a311fd",
+        "target_digest": "28d203e1c78fa12f4347f2ef9e8a3b2b2cc72bba21b95409cea81f89b66cecac"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "5ca8a420a956dc1cb5b052a0450c673c416c636c",
         "sha256": "d5aa526f4fd8bca930705713e2591ee1f9542d1d37a99d29a4a00d8561a311fd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28d203e1c78fa12f4347f2ef9e8a3b2b2cc72bba21b95409cea81f89b66cecac"
     }
   }
